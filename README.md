@@ -32,7 +32,8 @@ Tnc-cKO-P0-cortex-scRNAseq/
 │       └── KO-3_velocyto.sh
 ├── R/
 │   ├── 01_Integration.R
-│   └── 02_Annotation.R
+│   ├── 02_QC.R
+│   └── 03_Annotation.R
 ├── Python/
 │   ├── 01_RNA-velocity.py
 │   └── 02_Velocity-QC.py

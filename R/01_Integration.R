@@ -1,4 +1,3 @@
-# Setup and Configuration
 library(tidyverse)
 library(Seurat)
 library(BiocParallel)
