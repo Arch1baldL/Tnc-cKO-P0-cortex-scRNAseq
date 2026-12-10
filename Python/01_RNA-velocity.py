@@ -20,14 +20,14 @@ N_TOP_GENES = 3000
 N_NEIGHBORS = 15
 CELLTYPE_ORDER = [
     "RG", "NIPC", "GIPC", "OPC", "ASC", "EN", "IN", "CR",
-    "MG", "Endo", "Fibro", "Epend", "RBC", "lowQC",
+    "MG", "Endo", "Fibro", "Epend", "RBC", "Low-quality",
 ]
 CELLTYPE_COLORS = {
     "RG": "#6A51A3", "GIPC": "#D7301F", "OPC": "#F5B70A",
     "ASC": "#FCAE6B", "NIPC": "#315BA8", "EN": "#7FB3D5",
     "IN": "#00B8A9", "CR": "#C44E52", "MG": "#009E73",
     "Endo": "#7F9A3A", "Epend": "#B5B35C", "Fibro": "#8E6C8A",
-    "RBC": "#8C3B3B", "lowQC": "#9E9E9E",
+    "RBC": "#8C3B3B", "Low-quality": "#9E9E9E",
 }
 
 mpl.rcParams.update({

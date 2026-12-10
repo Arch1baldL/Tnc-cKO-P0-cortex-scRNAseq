@@ -23,7 +23,7 @@ celltype_cols <- c(
     Epend = "#B5B35C",
     Fibro = "#8E6C8A",
     RBC = "#8C3B3B",
-    lowQC = "#9E9E9E"
+    "Low-quality" = "#9E9E9E"
 )
 
 # Setup Plot Function
@@ -435,7 +435,7 @@ TNC$cell_type[
     WhichCells(TNC,
         ident = c(7)
     )
-] <- "lowQC"
+] <- "Low-quality"
 
 # Annotation visualization
 p <- plot_dimplot(
