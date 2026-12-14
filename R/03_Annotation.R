@@ -25,7 +25,6 @@ celltype_cols <- c(
     "Low-quality" = "#9E9E9E"
 )
 
-# Setup Plot Function
 plot_dimplot <- function(
   obj,
   group,
@@ -43,7 +42,6 @@ plot_dimplot <- function(
   seed = 123,
   raster_dpi = 600
 ) {
-    # 1. Extraction
     coord_names <- colnames(obj[[reduction]])[1:2]
     vars <- unique(c(coord_names, group))
     df <- Seurat::FetchData(obj, vars = vars)
@@ -60,7 +58,6 @@ plot_dimplot <- function(
         dim_data$group_for_points <- droplevels(dim_data$group_for_points)
     }
 
-    # 2. Axis
     min_x <- min(dim_data$DIM_1, na.rm = TRUE)
     min_y <- min(dim_data$DIM_2, na.rm = TRUE)
     max_x <- max(dim_data$DIM_1, na.rm = TRUE)
@@ -74,7 +71,6 @@ plot_dimplot <- function(
     x_axis_label <- paste0(axis_prefix, "_1")
     y_axis_label <- paste0(axis_prefix, "_2")
 
-    # 3. Labels
     if (isTRUE(show_labels)) {
         label_data <- dim_data %>%
             dplyr::group_by(group_for_points) %>%
@@ -85,7 +81,6 @@ plot_dimplot <- function(
             )
     }
 
-    # 4. Plot
     p <- ggplot2::ggplot(dim_data, ggplot2::aes(x = DIM_1, y = DIM_2)) +
         ggrastr::rasterise(
             ggplot2::geom_point(
@@ -120,7 +115,6 @@ plot_dimplot <- function(
             )
     }
 
-    # 5. Arrows
     p <- p +
         ggplot2::annotate(
             "segment",
@@ -175,7 +169,6 @@ plot_dimplot <- function(
         ) +
         ggplot2::coord_fixed(clip = "off")
 
-    # 6. Colors
     if (is.null(colors)) {
         p <- p + ggplot2::scale_color_discrete()
     } else {
@@ -199,10 +192,8 @@ plot_dimplot <- function(
     return(p)
 }
 
-# Load data
 TNC <- qs_read("TNC.qs2")
 
-# Cell type annotation
 plot_dimplot(
     TNC,
     group = "seurat_clusters",
@@ -210,10 +201,8 @@ plot_dimplot(
 )
 
 Idents(TNC) <- TNC$seurat_clusters
-
 TNC$cell_type <- "Undefined"
 
-# Radial glia
 FeaturePlot(TNC,
     features = c(
         "Pax6", "Sox2", "Fabp7",
@@ -224,14 +213,12 @@ FeaturePlot(TNC,
     ncol = 3,
     cols = c("lightgrey", "red")
 ) & coord_fixed()
-
 TNC$cell_type[
     WhichCells(TNC,
         ident = c(2)
     )
 ] <- "RG"
 
-# Neuronal intermediate progenitor cells
 FeaturePlot(TNC,
     features = c(
         "Eomes", "Neurog2", "Neurod1",
@@ -241,14 +228,12 @@ FeaturePlot(TNC,
     ncol = 3,
     cols = c("lightgrey", "red")
 ) & coord_fixed()
-
 TNC$cell_type[
     WhichCells(TNC,
         ident = c(11)
     )
 ] <- "NIPC"
 
-# Glial intermediate progenitor cells
 FeaturePlot(TNC,
     features = c(
         "Ascl1", "Egfr",
@@ -258,28 +243,24 @@ FeaturePlot(TNC,
     ncol = 2,
     cols = c("lightgrey", "red")
 ) & coord_fixed()
-
 TNC$cell_type[
     WhichCells(TNC,
         ident = c(6)
     )
 ] <- "GIPC"
 
-# Oligodendrocyte precursor cells
 FeaturePlot(TNC,
     features = c("Pdgfra", "Sox10"),
     order = TRUE,
     ncol = 2,
     cols = c("lightgrey", "red")
 ) & coord_fixed()
-
 TNC$cell_type[
     WhichCells(TNC,
         ident = c(9)
     )
 ] <- "OPC"
 
-# Astrocytes
 FeaturePlot(TNC,
     features = c(
         "Aldh1l1", "Aqp4", "Gfap",
@@ -290,14 +271,12 @@ FeaturePlot(TNC,
     ncol = 3,
     cols = c("lightgrey", "red")
 ) & coord_fixed()
-
 TNC$cell_type[
     WhichCells(TNC,
         ident = c(4)
     )
 ] <- "ASC"
 
-# Excitatory Neurons
 FeaturePlot(TNC,
     features = c(
         "Slc17a7", "Slc17a6", "Neurod2",
@@ -308,14 +287,12 @@ FeaturePlot(TNC,
     ncol = 3,
     cols = c("lightgrey", "red")
 ) & coord_fixed()
-
 TNC$cell_type[
     WhichCells(TNC,
         ident = c(0, 1, 5, 13, 17)
     )
 ] <- "EN"
 
-# Inhibitory Neurons
 FeaturePlot(TNC,
     features = c(
         "Gad1", "Gad2", "Slc32a1",
@@ -326,124 +303,106 @@ FeaturePlot(TNC,
     ncol = 3,
     cols = c("lightgrey", "red")
 ) & coord_fixed()
-
 TNC$cell_type[
     WhichCells(TNC,
         ident = c(3, 8, 10, 12, 14, 15, 16)
     )
 ] <- "IN"
 
-# Cajal-Retzius cells
 FeaturePlot(TNC,
     features = c("Reln"),
     order = TRUE,
     ncol = 1,
     cols = c("lightgrey", "red")
 ) & coord_fixed()
-
 TNC$cell_type[
     WhichCells(TNC,
         ident = c(20)
     )
 ] <- "CR"
 
-# Microglia
 FeaturePlot(TNC,
     features = c("Cx3cr1", "Aif1"),
     order = TRUE,
     ncol = 2,
     cols = c("lightgrey", "red")
 ) & coord_fixed()
-
 TNC$cell_type[
     WhichCells(TNC,
         ident = c(19)
     )
 ] <- "MG"
 
-# Endothelial cells
 FeaturePlot(TNC,
     features = c("Cldn5", "Pecam1"),
     order = TRUE,
     ncol = 2,
     cols = c("lightgrey", "red")
 ) & coord_fixed()
-
 TNC$cell_type[
     WhichCells(TNC,
         ident = c(18)
     )
 ] <- "Endo"
 
-# Fibroblasts
 FeaturePlot(TNC,
     features = c("Col1a1", "Dcn", "Lum"),
     order = TRUE,
     ncol = 3,
     cols = c("lightgrey", "red")
 ) & coord_fixed()
-
 TNC$cell_type[
     WhichCells(TNC,
         ident = c(21)
     )
 ] <- "Fibro"
 
-# Ependymal cells
 FeaturePlot(TNC,
     features = c("Foxj1", "Ccdc153"),
     order = TRUE,
     ncol = 2,
     cols = c("lightgrey", "red")
 ) & coord_fixed()
-
 TNC$cell_type[
     WhichCells(TNC,
         ident = c(22)
     )
 ] <- "Epend"
 
-# Red blood cells
 FeaturePlot(TNC,
     features = c("Hba-a1"),
     order = TRUE,
     ncol = 1,
     cols = c("lightgrey", "red")
 ) & coord_fixed()
-
 TNC$cell_type[
     WhichCells(TNC,
         ident = c(23)
     )
 ] <- "RBC"
 
-# Low-quality cells
 TNC[["percent.ribo"]] <- PercentageFeatureSet(
     TNC,
     pattern = "^Rp[sl]"
 )
-
 FeaturePlot(
     TNC,
     features = c("nFeature_RNA", "nCount_RNA", "percent.mt", "percent.ribo"),
     reduction = "umap",
     ncol = 2
 )
-
 TNC$cell_type[
     WhichCells(TNC,
         ident = c(7)
     )
 ] <- "Low-quality"
 
-# Annotation visualization
 p <- plot_dimplot(
     TNC,
     group = "cell_type",
     reduction = "umap",
     colors = celltype_cols
 )
-
 ggsave(
     filename = file.path(output_dir, "UMAP_total.pdf"),
     plot = p,
@@ -452,5 +411,4 @@ ggsave(
     units = "cm"
 )
 
-# Save Point
 qs_save(TNC, "TNC.qs2")
