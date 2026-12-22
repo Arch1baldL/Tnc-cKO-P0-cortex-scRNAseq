@@ -80,14 +80,14 @@ pca_axes <- ggplot(scores, aes(PC1, PC2, colour = group)) +
 pca_plot <- pca_axes + geom_point(size = 1.6)
 
 ggsave(
-  filename = file.path(output_dir, "overall_pseudobulk_PCA.pdf"),
+  filename = file.path(output_dir, "pseudobulk_pca.pdf"),
   plot = pca_plot,
   width = 4.2,
   height = 3.6,
   device = grDevices::cairo_pdf
 )
 ggsave(
-  filename = file.path(output_dir, "overall_pseudobulk_PCA.png"),
+  filename = file.path(output_dir, "pseudobulk_pca.png"),
   plot = pca_plot,
   width = 4.2,
   height = 3.6,
@@ -143,14 +143,14 @@ pca_ellipse_plot <- pca_axes +
   geom_point(size = 1.6)
 
 ggsave(
-  filename = file.path(output_dir, "pseudobulk_PCA_group_ellipses.pdf"),
+  filename = file.path(output_dir, "pca_ellipses.pdf"),
   plot = pca_ellipse_plot,
   width = 4.2,
   height = 3.6,
   device = grDevices::cairo_pdf
 )
 ggsave(
-  filename = file.path(output_dir, "pseudobulk_PCA_group_ellipses.png"),
+  filename = file.path(output_dir, "pca_ellipses.png"),
   plot = pca_ellipse_plot,
   width = 4.2,
   height = 3.6,
